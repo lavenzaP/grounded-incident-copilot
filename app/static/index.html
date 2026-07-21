@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Evidence-grounded incident triage with redaction, runbook retrieval, traces, and evals.">
+    <title>Grounded Incident Copilot</title>
+    <link rel="stylesheet" href="/app.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="/">Grounded Incident Copilot</a>
+      <nav aria-label="Project links">
+        <a href="/docs">API docs</a>
+        <p id="provider-state" class="provider-state">Checking service…</p>
+      </nav>
+    </header>
+
+    <main>
+      <div class="page-title">
+        <h1>Incident triage</h1>
+        <p>Redact sensitive data, retrieve runbook evidence, and review every recommendation before acting.</p>
+      </div>
+
+      <div class="workspace">
+        <section class="input-pane" aria-labelledby="incident-input-title">
+          <div class="section-heading">
+            <h2 id="incident-input-title">New incident</h2>
+            <button id="load-sample" class="text-button" type="button">Load sample</button>
+          </div>
+
+          <form id="incident-form">
+            <label for="incident-title">Title</label>
+            <input id="incident-title" name="title" type="text" minlength="3" maxlength="120" required placeholder="Checkout API returning 503">
+
+            <label for="incident-logs">Logs or alert details</label>
+            <textarea id="incident-logs" name="logs" rows="14" minlength="10" maxlength="50000" required placeholder="Paste a focused log window. Tokens, keys, passwords, and email addresses are redacted before analysis."></textarea>
+
+            <label for="incident-question">Question <span class="optional">optional</span></label>
+            <input id="incident-question" name="question" type="text" maxlength="500" placeholder="What should the on-call engineer check first?">
+
+            <div class="form-actions">
+              <button id="analyze-button" class="primary-button" type="submit">Analyze incident</button>
+              <p>No remediation command is executed by this app.</p>
+            </div>
+          </form>
+        </section>
+
+        <section id="analysis-pane" class="analysis-pane" aria-labelledby="analysis-title" aria-live="polite">
+          <div class="empty-state">
+            <h2 id="analysis-title">Analysis</h2>
+            <p>Load the sample or paste an incident to see severity, likely causes, cited runbooks, and the complete execution trace.</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="history" aria-labelledby="history-title">
+        <div class="section-heading">
+          <h2 id="history-title">Recent analyses</h2>
+          <button id="refresh-history" class="text-button" type="button">Refresh</button>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Incident</th>
+                <th scope="col">Severity</th>
+                <th scope="col">Provider</th>
+                <th scope="col">Created</th>
+                <th scope="col"><span class="visually-hidden">Open</span></th>
+              </tr>
+            </thead>
+            <tbody id="history-body">
+              <tr><td colspan="5" class="table-message">No analyses yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

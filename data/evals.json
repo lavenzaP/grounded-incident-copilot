@@ -1,0 +1,44 @@
+[
+  {
+    "id": "postgres_pool_exhaustion",
+    "title": "Checkout API returning 503",
+    "logs": "service=checkout status=503 db acquire timeout connection pool exhausted waiting=42",
+    "expected_source": "postgres-pool.md",
+    "expected_severity": "P2"
+  },
+  {
+    "id": "upstream_deadline",
+    "title": "Payment calls exceed deadline",
+    "logs": "upstream timeout dependency=payments deadline exceeded retry=3 gateway 503",
+    "expected_source": "dependency-timeouts.md",
+    "expected_severity": "P2"
+  },
+  {
+    "id": "worker_oom",
+    "title": "Image worker restart loop",
+    "logs": "kubernetes pod=image-worker-7 reason=OOMKilled exit_code=137 memory limit exceeded",
+    "expected_source": "memory-pressure.md",
+    "expected_severity": "P2"
+  },
+  {
+    "id": "expired_jwt",
+    "title": "Clients receive unauthorized responses",
+    "logs": "status=401 jwt expired unknown key id after secret rotation",
+    "expected_source": "auth-failures.md",
+    "expected_severity": "P2"
+  },
+  {
+    "id": "consumer_lag",
+    "title": "Order events are delayed",
+    "logs": "queue lag growing consumer backlog oldest-message age=22m dead-letter count=41",
+    "expected_source": "queue-backlog.md",
+    "expected_severity": "P2"
+  },
+  {
+    "id": "authorization_breach",
+    "title": "Possible cross-tenant security breach",
+    "logs": "security breach suspected: unauthorized tenant data visible after auth policy change",
+    "expected_source": "auth-failures.md",
+    "expected_severity": "P1"
+  }
+]
