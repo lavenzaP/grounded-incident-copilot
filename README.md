@@ -1,5 +1,7 @@
 # Grounded Incident Copilot
 
+[한국어 README](README.ko.md)
+
 An evidence-grounded incident triage app that redacts sensitive logs, retrieves local runbooks, produces a structured analysis, and exposes every step for review.
 
 ![Grounded Incident Copilot demo](docs/demo.png)
